@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>부드러운 소통이 시작되는 곳</title>
+    <style>
+        :root { --bg: linear-gradient(135deg, #f2f2f7 0%, #ffffff 100%); --card: rgba(255, 255, 255, 0.6); --text: #1d1d1f; --border: rgba(0, 0, 0, 0.04); --rain-start: rgba(0,0,0,0.1); --rain-end: rgba(0,0,0,0.8); }
+        [data-theme='dark'] { --bg: linear-gradient(135deg, #1c1c1e 0%, #2c2c2e 100%); --card: rgba(44, 44, 46, 0.6); --text: #f5f5f7; --border: rgba(255, 255, 255, 0.08); --rain-start: rgba(255,255,255,0.1); --rain-end: rgba(255,255,255,0.9); }
+        body, html { height: 100%; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+        #loader { display: flex; justify-content: center; align-items: center; height: 100vh; position: fixed; width: 100%; z-index: 9999; background: var(--bg); }
+        .load-bar { background: var(--card); padding: 15px 30px; border-radius: 20px; backdrop-filter: blur(30px); border: 1px solid var(--border); font-weight: 600; }
+        .rain-item { position: fixed; top: -50px; font-weight: bold; z-index: 100; pointer-events: none; animation: fall-grad 10s linear forwards; font-size: 1.1rem; }
+        @keyframes fall-grad { 0% { transform: translateY(0); color: var(--rain-start); opacity: 0; } 10% { opacity: 1; } 100% { transform: translateY(110vh); color: var(--rain-end); opacity: 0; } }
+        #main-ui { display: none; padding: 30px 20px; max-width: 480px; margin: 0 auto; text-align: center; overflow-y: auto; height: 100vh; }
+        .theme-toggle { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 10px 20px; border-radius: 22px; cursor: pointer; backdrop-filter: blur(25px); margin-bottom: 20px; }
+        .menu-list { display: flex; flex-direction: column; gap: 12px; padding-bottom: 50px; }
+        .menu-item { display: block; background: var(--card); padding: 18px; border-radius: 18px; text-decoration: none; color: var(--text); font-weight: 500; border: 1px solid var(--border); backdrop-filter: blur(40px); text-align: left; }
+    </style>
+</head>
+<body data-theme="dark">
+    <div id="loader"><div class="load-bar">시스템 확인 중</div></div>
+    <div id="main-ui">
+        <button class="theme-toggle" onclick="toggleTheme()">Appearance</button>
+        <h1>부드러운 소통이 시작되는 곳</h1>
+        <div class="menu-list">
+            <a href="https://www.youtube.com/@oneui7-q3k" class="menu-item">유튜브 바로가기</a>
+            <a href="https://open.kakao.com/o/sa7ptt9h" class="menu-item">카카오톡 오픈채팅방</a>
+            <a href="https://xdaforums.com/t/guide-s8-s8-note-8-one-ui-6-1-august-2024-update.4699840/" class="menu-item">S8+ One UI 6.1 가이드</a>
+            <a href="https://orangefox.download/" class="menu-item">OrangeFox Recovery</a>
+            <a href="https://apps.samsung.com/appquery/appDetail.as?appId=com.samsung.android.goodlock" class="menu-item">삼성 굿락</a>
+            <a href="https://play.google.com/store/apps/details?id=com.primatelabs.geekbench6" class="menu-item">Geekbench 6</a>
+            <a href="https://github.com/PixelExperience" class="menu-item">Pixel Experience Plus</a>
+            <a href="https://xdaforums.com/t/rom-q-10-0-hadesrom-q-v3-0-for-exynos8895-s8-s8-n8-26-12-2021.4208443/" class="menu-item">hadesRom Q</a>
+            <a href="https://apps.samsung.com/appquery/appDetail.as?appId=com.android.samsung.utilityapp" class="menu-item">삼성 굿가디언즈</a>
+            <a href="https://www.google.com/news" class="menu-item">News Feed</a>
+        </div>
+    </div>
+    <script>
+        let rainInterval;
+        function startRain() {
+            const items = ["root", "rooting", "루팅", "루트", "⚙️", "🛠️", "🔒"];
+            rainInterval = setInterval(() => {
+                const drop = document.createElement("div");
+                drop.className = "rain-item";
+                drop.innerText = items[Math.floor(Math.random() * items.length)];
+                drop.style.left = Math.random() * 100 + "vw";
+                document.body.appendChild(drop);
+                setTimeout(() => drop.remove(), 10000);
+            }, 300);
+        }
+        window.onload = () => {
+            startRain();
+            setTimeout(() => {
+                clearInterval(rainInterval); // 비 생성 중단
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('main-ui').style.display = 'block';
+            }, 3000);
+        };
+        function toggleTheme() { document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark'; }
+    </script>
+</body>
+</html>
